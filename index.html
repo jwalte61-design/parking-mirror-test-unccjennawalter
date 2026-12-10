@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parking Mirror Test at UNC Charlotte</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #FFF0F6;
+    color: #500724;
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+
+  /* Sticky Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 2px solid #FBCFE8;
+    box-shadow: 0 4px 16px rgba(219, 39, 119, 0.08);
+    padding: 12px 20px;
+  }
+  .nav-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 15px;
+    color: #DB2777;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .logo-icon {
+    background: linear-gradient(135deg, #DB2777, #F43F5E);
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    background: #FCE7F3;
+    color: #9D174D;
+    border: 1px solid #FBCFE8;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pill:hover {
+    background: #DB2777;
+    color: #FFFFFF;
+    border-color: #DB2777;
+  }
+
+  /* Hero Header */
+  header {
+    background: linear-gradient(135deg, #DB2777 0%, #F43F5E 52%, #C026D3 100%);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 60px 22px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  h1 span {
+    display: block;
+    color: #FBCFE8;
+    font-style: italic;
+    font-weight: 600;
+  }
+  header p {
+    max-width: 630px;
+    margin: 0 auto 24px auto;
+    font-size: 15px;
+    color: #FCE7F3;
+  }
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .hero-btn {
+    background: #FFFFFF;
+    color: #DB2777;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 24px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  }
+  .hero-btn-alt {
+    background: rgba(80, 7, 36, 0.28);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 11px 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 20px;
+  }
+  section {
+    margin-bottom: 58px;
+    scroll-margin-top: 82px;
+  }
+  .step-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .step-badge {
+    background: linear-gradient(135deg, #DB2777, #F43F5E);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 13px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #500724;
+  }
+  .intro {
+    font-size: 14px;
+    color: #831843;
+    margin-bottom: 20px;
+  }
+
+  /* Grids & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #FBCFE8;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(219, 39, 119, 0.06);
+  }
+  .tag {
+    display: inline-block;
+    background: #FCE7F3;
+    color: #DB2777;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  ul.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  ul.list li {
+    background: #FFF5F9;
+    border: 1px solid #FCE7F3;
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #831843;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #DB2777;
+    flex-shrink: 0;
+  }
+
+  /* Interactive Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #FCE7F3;
+    padding-bottom: 14px;
+  }
+  .tab {
+    background: #FCE7F3;
+    color: #831843;
+    border: none;
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab.active {
+    background: #DB2777;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+  }
+  .callout {
+    background: #FDF2F8;
+    border-left: 4px solid #DB2777;
+    padding: 14px 18px;
+    border-radius: 0 14px 14px 0;
+    margin-bottom: 16px;
+  }
+  .callout h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #500724;
+  }
+  .callout p {
+    font-size: 13px;
+    color: #831843;
+  }
+  .tile {
+    background: #FFF5F9;
+    border: 1px solid #FBCFE8;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .tile h4 {
+    font-size: 11.5px;
+    color: #DB2777;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tile p {
+    font-size: 13px;
+    color: #500724;
+  }
+  .hidden { display: none; }
+
+  /* Criteria Highlight Banner */
+  .pink-banner {
+    background: linear-gradient(135deg, #DB2777, #F43F5E, #C026D3);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 26px rgba(219, 39, 119, 0.2);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.32);
+    border-radius: 18px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .glass.picked {
+    border-color: #FEF08A;
+    background: rgba(255, 255, 255, 0.28);
+  }
+  .glass small {
+    color: #FEF08A;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .glass strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .glass p {
+    font-size: 12.5px;
+    color: #FCE7F3;
+  }
+
+  /* Interactive Commuter Scenario Tool */
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid #F9A8D4;
+    background: #FDF2F8;
+    color: #500724;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 6px;
+    cursor: pointer;
+  }
+  .btn-pink {
+    background: linear-gradient(135deg, #DB2777, #F43F5E);
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 22px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.24);
+  }
+  .result-box {
+    background: #500724;
+    color: #FDF2F8;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 18px;
+    font-size: 13.5px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: #831843;
+    padding: 24px;
+    background: #FFFFFF;
+    border-top: 1px solid #FBCFE8;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <button type="button" class="logo" onclick="go('top')">
+      <span class="logo-icon">🚗</span>
+      <span>Parking Mirror Test at UNC Charlotte</span>
+    </button>
+    <div class="pills">
+      <button type="button" class="pill" onclick="go('s1')">01. Campus & City Issues</button>
+      <button type="button" class="pill" onclick="go('s2')">02. Mirror Test</button>
+      <button type="button" class="pill" onclick="go('s3')">03. Framework & Lenses</button>
+      <button type="button" class="pill" onclick="go('s4')">04. Top 3 Parking Criteria</button>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="badge">💗 UNC Charlotte Community Challenge</div>
+  <h1>
+    Parking Mirror Test
+    <span>at UNC Charlotte</span>
+  </h1>
+  <p>
+    Examining UNC Charlotte’s daily parking crunch, campus transportation bottlenecks, and student accessibility needs through the Mirror Test and human-centered criteria.
+  </p>
+  <div class="hero-btns">
+    <button type="button" class="hero-btn" onclick="go('s1')">Explore Campus Parking Analysis ↓</button>
+    <button type="button" class="hero-btn-alt" onclick="go('s4')">Test Parking Priority Criteria</button>
+  </div>
+</header>
+
+<main>
+  <!-- STEP 1: PROBLEMS AT UNC CHARLOTTE & CHARLOTTE AREA -->
+  <section id="s1">
+    <div class="step-bar">
+      <span class="step-badge">Step 01</span>
+      <h2>Problems at UNC Charlotte & The Charlotte Area</h2>
+    </div>
+    <p class="intro">
+      UNC Charlotte’s parking crunch is a high-friction, everyday reality that forces difficult logistical trade-offs—and sits within a larger set of campus and regional pressures across the Charlotte area.
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">🚗 Problems at UNC Charlotte</span>
+        <ul class="list">
+          <li><span class="dot"></span> Lack of transportation</li>
+          <li><span class="dot"></span> Lack of parking</li>
+          <li><span class="dot"></span> Lines for food</li>
+          <li><span class="dot"></span> Traffic</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">📍 The Charlotte Area</span>
+        <ul class="list">
+          <li><span class="dot"></span> Homelessness</li>
+          <li><span class="dot"></span> Lack of affordable housing</li>
+          <li><span class="dot"></span> Crime</li>
+          <li><span class="dot"></span> Traffic</li>
+          <li><span class="dot"></span> Data center</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: THE MIRROR TEST -->
+  <section id="s2">
+    <div class="step-bar">
+      <span class="step-badge">Step 02</span>
+      <h2>The Mirror Test (p. 10)</h2>
+    </div>
+    <p class="intro">
+      The Mirror Test helps us pause when a situation presents a high-friction routine, stepping back to separate raw campus parking metrics from the lived human experience of commuting students.
+    </p>
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" id="tb1" onclick="tab(1)">1. What did I just see?</button>
+        <button type="button" class="tab" id="tb2" onclick="tab(2)">2. What does it assume?</button>
+        <button type="button" class="tab" id="tb3" onclick="tab(3)">3. What remains "un-mirrorable?"</button>
+      </div>
+
+      <!-- Question 1 -->
+      <div id="p1">
+        <div class="callout">
+          <h3>1. What did I just see? (Strip away frustration & describe neutrally)</h3>
+          <p>When looking strictly at what campus parking systems and sensors record during a daily commute, these are the raw facts and behaviors visible on paper:</p>
+        </div>
+        <div class="grid-3">
+          <div class="tile">
+            <h4>Timestamped GPS Coordinates</h4>
+            <p>Arrival and departure times, duration spent idling in traffic, and exact routing choices onto campus.</p>
+          </div>
+          <div class="tile">
+            <h4>Transaction Logs</h4>
+            <p>Parking pass scans, payment processing, or spot availability sensor data at deck gates.</p>
+          </div>
+          <div class="tile">
+            <h4>Spatial Density Patterns</h4>
+            <p>Aggregated vehicle movements across specific decks or lots (e.g., CRI, East Deck, Union Deck).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div id="p2" class="hidden">
+        <div class="callout">
+          <h3>2. What does this reflection assume about me/us?</h3>
+          <p>Built-in assumptions embedded in standard campus parking and traffic management:</p>
+        </div>
+        <ul class="list">
+          <li><span class="dot"></span> Assumes every commuter has the same physical ability to walk long distances from outer lots to central academic buildings.</li>
+          <li><span class="dot"></span> Treats all drivers as identical vehicles optimizing for average transit time rather than students balancing early classes, late-night safety, and packed campus schedules.</li>
+        </ul>
+      </div>
+
+      <!-- Question 3 -->
+      <div id="p3" class="hidden">
+        <div class="callout">
+          <h3>3. What remains "un-mirrorable?"</h3>
+          <p>The human contexts, lived experiences, and constraints that raw deck occupancy counts never capture:</p>
+        </div>
+        <ul class="list">
+          <li><span class="dot"></span> The human stress, tight class transitions, and physical strain behind raw transit numbers.</li>
+          <li><span class="dot"></span> Disability intensity, physical distance from a parking deck to class, and personal safety when walking back to a car late at night.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: FRAMEWORK PILLARS & DIAGNOSTIC LENSES -->
+  <section id="s3">
+    <div class="step-bar">
+      <span class="step-badge">Step 03</span>
+      <h2>Evaluating Campus Parking Through Four Pillars & Lenses</h2>
+    </div>
+    <p class="intro">
+      Applying Curiosity, Intentionality, Clarity, and Care—alongside structured diagnostic lenses—reveals why campus parking is an equity and accessibility issue rather than just a traffic math problem.
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 20px;">
+      <div class="card">
+        <span class="tag">Curiosity (p. 21)</span>
+        <p style="font-size: 13px;">Reframing daily parking frustration into an inquiry: What unexpected variables or systemic patterns drive this bottleneck?</p>
+      </div>
+      <div class="card">
+        <span class="tag">Intentionality (p. 36)</span>
+        <p style="font-size: 13px;">Choosing how to navigate the routine mindfully rather than operating on autopilot.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Clarity (p. 73)</span>
+        <p style="font-size: 13px;">Seeing what raw parking counts completely miss—the human stress, student schedules, and physical constraints behind transit numbers.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Care (p. 167)</span>
+        <p style="font-size: 13px;">Prioritizing physical well-being and campus accessibility over pure time optimization.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Diagnostic Tool 1</span>
+        <h3 style="font-size: 17px; margin-bottom: 6px;">The 4-Lens Scan (p. 73)</h3>
+        <p style="font-size: 13px; color: #831843;">
+          Surfaces obscured factors in campus infrastructure by evaluating stakeholders (commuters, disabled students, staff), underlying assumptions, systemic consequences, and your own internal state.
+        </p>
+      </div>
+      <div class="card">
+        <span class="tag">Diagnostic Tool 2</span>
+        <h3 style="font-size: 17px; margin-bottom: 6px;">The Human Qualities Spectrum (p. 57)</h3>
+        <p style="font-size: 13px; color: #831843;">
+          Separates what occupancy sensors can measure (predictive deck fill rates, peak traffic flow) from what requires irreducibly human judgment (empathy for commuting students, contextual flexibility, and campus equity).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: MY TOP 3 CRITERIA & PRIORITY CHECKER -->
+  <section id="s4">
+    <div class="step-bar">
+      <span class="step-badge">Step 04</span>
+      <h2>My Top 3 Criteria for Campus Parking</h2>
+    </div>
+    <p class="intro">
+      Fair parking access depends on when your class starts or where it is located, the day of the week, how long or late at night you are on campus, and accessibility.
+    </p>
+
+    <div class="pink-banner">
+      <h3 style="font-size: 19px; margin-bottom: 6px;">Ranked Parking & Accessibility Priorities</h3>
+      <p style="font-size: 13px; color: #FCE7F3; margin-bottom: 16px;">
+        Click any priority card to highlight how campus parking allocation should weigh student needs:
+      </p>
+      <div class="grid-3">
+        <div class="glass picked" onclick="this.classList.toggle('picked')">
+          <small>1. Most Important</small>
+          <strong>Disability Status & Class Distance</strong>
+          <p>Disability status is most important—specifically regarding how intense the disability is and how far the class is away.</p>
+        </div>
+        <div class="glass" onclick="this.classList.toggle('picked')">
+          <small>2. Schedule & Hours</small>
+          <strong>Time on Campus, Early Starts & Late Nights</strong>
+          <p>The amount of time spent on campus, how early the class starts, or staying on campus late at night.</p>
+        </div>
+        <div class="glass" onclick="this.classList.toggle('picked')">
+          <small>3. University Impact</small>
+          <strong>Student Value to the University</strong>
+          <p>Student value to the university such as GPA, involvement in clubs, community impact, and campus engagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Interactive Scenario Tool</span>
+      <h3 style="font-size: 17px; margin-bottom: 12px;">Campus Commuter Priority Check</h3>
+      <div class="grid-3">
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: #DB2777;">DISABILITY & DISTANCE</label>
+          <select id="c-dis">
+            <option value="High physical/mobility need + far walk to class">High physical need + far walk to class</option>
+            <option value="Moderate accessibility need + mid-campus class">Moderate need + mid-campus class</option>
+            <option value="No mobility restriction">No mobility restriction</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: #DB2777;">CAMPUS SCHEDULE & HOURS</label>
+          <select id="c-time">
+            <option value="8:00 AM early start or staying late at night">Early morning start or late night on campus</option>
+            <option value="Full-day commuter (6+ hours on campus)">Full-day commuter (6+ hours on campus)</option>
+            <option value="Midday single class">Midday single class</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 11px; font-weight: 800; color: #DB2777;">UNIVERSITY INVOLVEMENT</label>
+          <select id="c-val">
+            <option value="Active club leader / high GPA / community impact">Active club leader / high GPA / community impact</option>
+            <option value="Standard full-time enrollment">Standard full-time enrollment</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="btn-pink" onclick="evaluateParking()">Evaluate Parking Priority</button>
+      <div id="p-result" class="result-box hidden">
+        <div style="font-size: 11px; font-weight: 800; color: #F9A8D4; margin-bottom: 4px;">HUMAN-CENTERED PARKING ASSESSMENT</div>
+        <p id="p-text"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Parking Mirror Test at UNC Charlotte • Campus Transit & Accessibility Analysis
+</footer>
+
+<script>
+  function go(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+  function tab(n) {
+    for (var i = 1; i <= 3; i++) {
+      document.getElementById('p' + i).className = 'hidden';
+      document.getElementById('tb' + i).className = 'tab';
+    }
+    document.getElementById('p' + n).className = '';
+    document.getElementById('tb' + n).className = 'tab active';
+  }
+  function evaluateParking() {
+    var dis = document.getElementById('c-dis').value;
+    var time = document.getElementById('c-time').value;
+    var val = document.getElementById('c-val').value;
+    var box = document.getElementById('p-result');
+    box.className = 'result-box';
+    document.getElementById('p-text').innerHTML =
+      '<strong>Priority Factors Evaluated:</strong><br>' +
+      '1. <strong>Accessibility & Distance (Top Weight):</strong> ' + dis + '<br>' +
+      '2. <strong>Schedule & Safety Window:</strong> ' + time + '<br>' +
+      '3. <strong>University Contribution:</strong> ' + val + '<br><br>' +
+      'Rather than treating every car as an interchangeable GPS dot, Care and Clarity require assigning closest-deck access first to students with disability/distance needs and late-night or extended campus schedules.';
+  }
+</script>
+</body>
+</html>
